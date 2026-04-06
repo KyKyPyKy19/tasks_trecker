@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер задач</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 40px 20px; }
+        .container { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h1 { text-align: center; margin-bottom: 20px; color: #333; }
+        .add-form { display: flex; gap: 10px; margin-bottom: 20px; }
+        .add-form input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+        .add-form button { padding: 10px 20px; background: #4a90d9; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        .add-form button:hover { background: #357abd; }
+        .task-list { list-style: none; }
+        .task-item { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-bottom: 1px solid #eee; }
+        .task-item:last-child { border-bottom: none; }
+        .task-title { flex: 1; margin-left: 10px; font-size: 16px; }
+        .task-title.done { text-decoration: line-through; color: #999; }
+        .btn { padding: 5px 12px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; margin-left: 5px; }
+        .btn-toggle { background: #e8f5e9; color: #2e7d32; }
+        .btn-delete { background: #fce4ec; color: #c62828; }
+        .empty { text-align: center; color: #999; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Трекер задач</h1>
+        <form class="add-form" action="/add" method="POST">
+            <input type="text" name="title" placeholder="Новая задача..." required>
+            <button type="submit">Добавить</button>
+        </form>
+        {% if tasks %}
+        <ul class="task-list">
+            {% for task in tasks %}
+            <li class="task-item">
+                <span class="task-title {{ 'done' if task.done }}">{{ task.title }}</span>
+                <div>
+                    <a href="/toggle/{{ task.id }}" class="btn btn-toggle">{{ '↩' if task.done else '✓' }}</a>
+                    <a href="/delete/{{ task.id }}" class="btn btn-delete">✕</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty">Задач пока нет. Добавьте первую!</p>
+        {% endif %}
+    </div>
+</body>
+</html>
